@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>CineStream</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>CineStream</h1>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('filmes')">Filmes</button>
+  <button onclick="showPage('usuarios')">Usuários</button>
+  <button onclick="showPage('favoritos')">Favoritos</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h2>CineStream Originals</h2>
+    <p>Descubra filmes incríveis 🎬</p>
+    <button onclick="showPage('filmes')">Explorar</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <h2>Bem-vindo ao CineStream</h2>
+</div>
+
+<!-- FILMES -->
+<div id="filmes" class="page">
+  <h2>Filmes</h2>
+
+  <div class="form">
+    <input id="titulo" placeholder="Título">
+    <input id="genero" placeholder="Gênero">
+    <input id="ano" placeholder="Ano">
+    <button onclick="addFilme()">Adicionar</button>
+  </div>
+
+  <div id="listaFilmes" class="grid"></div>
+</div>
+
+<!-- USUÁRIOS -->
+<div id="usuarios" class="page">
+  <h2>Usuários</h2>
+
+  <div class="form">
+    <input id="nome" placeholder="Nome">
+    <input id="email" placeholder="Email">
+    <button onclick="addUsuario()">Cadastrar</button>
+  </div>
+
+  <div id="listaUsuarios" class="grid"></div>
+</div>
+
+<!-- FAVORITOS -->
+<div id="favoritos" class="page">
+  <h2>Favoritos</h2>
+
+  <div class="form">
+    <input id="idUsuarioFav" placeholder="ID Usuário">
+    <input id="idFilmeFav" placeholder="ID Filme">
+    <button onclick="addFavorito()">Adicionar</button>
+  </div>
+
+  <div id="listaFavoritos" class="grid"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
