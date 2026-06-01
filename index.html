@@ -1,138 +1,77 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-<meta charset="UTF-8">
-<title>CineStream</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>CineStream</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="navbar">
-  <h1 class="logo">CineStream</h1>
-  <nav>
-    <button onclick="mostrarTela('catalogo')">Catálogo</button>
-    <button onclick="mostrarTela('favoritos')">Favoritos</button>
-    <button onclick="mostrarTela('perfil')">Perfil</button>
-  </nav>
+<header>
+  <h1>CineStream</h1>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <h2>As Crônicas de Aether</h2>
-    <p>Uma jornada épica em um mundo fantástico.</p>
-    <button>Assistir Agora</button>
-  </div>
-</section>
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('filmes')">Filmes</button>
+  <button onclick="showPage('usuarios')">Usuários</button>
+  <button onclick="showPage('favoritos')">Favoritos</button>
+</nav>
 
-<!-- CATÁLOGO -->
-<section id="catalogo" class="tela">
-  <h2>Explorar</h2>
-  <div id="catalogo-container" class="cards"></div>
-</section>
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h2>CineStream Originals</h2>
+    <p>Descubra filmes incríveis 🎬</p>
+    <button onclick="showPage('filmes')">Explorar</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <h2>Bem-vindo ao CineStream</h2>
+</div>
+
+<!-- FILMES -->
+<div id="filmes" class="page">
+  <h2>Filmes</h2>
+
+  <div class="form">
+    <input id="titulo" placeholder="Título">
+    <input id="genero" placeholder="Gênero">
+    <input id="ano" placeholder="Ano">
+    <button onclick="addFilme()">Adicionar</button>
+  </div>
+
+  <div id="listaFilmes" class="grid"></div>
+</div>
+
+<!-- USUÁRIOS -->
+<div id="usuarios" class="page">
+  <h2>Usuários</h2>
+
+  <div class="form">
+    <input id="nome" placeholder="Nome">
+    <input id="email" placeholder="Email">
+    <button onclick="addUsuario()">Cadastrar</button>
+  </div>
+
+  <div id="listaUsuarios" class="grid"></div>
+</div>
 
 <!-- FAVORITOS -->
-<section id="favoritos" class="tela hidden">
+<div id="favoritos" class="page">
   <h2>Favoritos</h2>
-  <div id="favoritos-container" class="cards"></div>
-</section>
 
-<!-- PERFIL -->
-<section id="perfil" class="tela hidden">
-  <h2>Perfil</h2>
-  <div class="perfil-box">
-    <p>Nome: Maria Silva</p>
-    <p>Email: maria@email.com</p>
-    <p>Plano: Premium</p>
-    <button onclick="atualizarUsuario()">Salvar</button>
+  <div class="form">
+    <input id="idUsuarioFav" placeholder="ID Usuário">
+    <input id="idFilmeFav" placeholder="ID Filme">
+    <button onclick="addFavorito()">Adicionar</button>
   </div>
-</section>
 
-<script>
-const API = "http://localhost:3000";
-const usuarioId = 1;
+  <div id="listaFavoritos" class="grid"></div>
+</div>
 
-// TROCAR TELAS
-function mostrarTela(id) {
-  document.querySelectorAll('.tela').forEach(t => t.classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-}
-
-// IMAGENS FUNCIONAIS
-const imagens = [
-  "https://picsum.photos/200/300?1",
-  "https://picsum.photos/200/300?2",
-  "https://picsum.photos/200/300?3",
-  "https://picsum.photos/200/300?4"
-];
-
-// CARREGAR FILMES
-async function carregarFilmes() {
-  const res = await fetch(API + "/filmes");
-  const filmes = await res.json();
-
-  const container = document.getElementById("catalogo-container");
-  container.innerHTML = "";
-
-  filmes.forEach((filme, i) => {
-    container.innerHTML += `
-      <div class="card">
-        <img src="${imagens[i % imagens.length]}">
-        <p>${filme.titulo}</p>
-        <button onclick="favoritar(${filme.id})">❤️</button>
-      </div>
-    `;
-  });
-}
-
-// FAVORITAR
-async function favoritar(id_filme) {
-  await fetch(API + "/favoritos", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      id_usuario: usuarioId,
-      id_filme
-    })
-  });
-
-  carregarFavoritos();
-}
-
-// CARREGAR FAVORITOS
-async function carregarFavoritos() {
-  const res = await fetch(API + "/favoritos/usuario/" + usuarioId);
-  const filmes = await res.json();
-
-  const container = document.getElementById("favoritos-container");
-  container.innerHTML = "";
-
-  filmes.forEach(filme => {
-    if (!filme) return;
-
-    container.innerHTML += `
-      <div class="card">
-        <img src="https://picsum.photos/200/300?random">
-        <p>${filme.titulo}</p>
-      </div>
-    `;
-  });
-}
-
-// ATUALIZAR USUÁRIO
-async function atualizarUsuario() {
-  await fetch(API + "/usuarios/1", {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" }
-  });
-
-  alert("Perfil atualizado!");
-}
-
-// INICIAR
-carregarFilmes();
-carregarFavoritos();
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
