@@ -1,0 +1,81 @@
+body {
+    margin: 0;
+    background: #0b0f14;
+    color: white;
+    font-family: Arial;
+  }
+  
+  /* NAVBAR */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background: black;
+  }
+  
+  .logo {
+    color: gold;
+  }
+  
+  .navbar button {
+    margin-left: 10px;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+  }
+  
+  /* HERO */
+  .hero {
+    height: 400px;
+    background: linear-gradient(to right, black, transparent),
+                url('https://picsum.photos/1200/400');
+    display: flex;
+    align-items: center;
+    padding: 40px;
+  }
+  
+  /* TELAS */
+  .tela {
+    padding: 20px;
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  /* CARDS */
+  .cards {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+  }
+  
+  .card {
+    min-width: 160px;
+    background: #111;
+    padding: 10px;
+    border-radius: 10px;
+  }
+  
+  .card img {
+    width: 100%;
+    border-radius: 10px;
+  }
+  
+  /* PERFIL */
+  .perfil-box {
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+  }
+  
+  /* BOTÃO */
+  button {
+    margin-top: 5px;
+    background: gold;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+  }
